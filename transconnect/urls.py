@@ -1,8 +1,8 @@
 from datetime import timedelta
 from django.contrib import admin
 from django.db.models import Count
-from django.shortcuts import render
-from django.urls import path
+from django.shortcuts import render, redirect
+from django.urls import path, include
 from django.utils import timezone
 
 from EntrepriseApp.models import Entreprise
@@ -74,6 +74,10 @@ def get_admin_urls():
 admin.site.get_urls = get_admin_urls
 
 urlpatterns = [
+    path('', lambda request: redirect('expeditions:liste'), name='accueil'),
     path('admin/', admin.site.urls),
+    path('expeditions/', include('ExpeditionsApp.urls')),
+    path('vehicules/', include('VehiculesApp.urls')),
+    path('offres/', include('OffresApp.urls')),
+    path('entreprises/', include('EntrepriseApp.urls')),
 ]
-

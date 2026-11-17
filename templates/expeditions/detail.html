@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de l'expédition {{ expedition.reference }}{% endblock %}
+
+{% block content %}
+<h2>Expédition : {{ expedition.reference }}</h2>
+
+<p><strong>Ville de départ :</strong> {{ expedition.ville_depart }}</p>
+<p><strong>Ville d'arrivée :</strong> {{ expedition.ville_arrive }}</p>
+<p><strong>Poids :</strong> {{ expedition.poids_kg|floatformat:2 }} kg</p>
+<p><strong>Date souhaitée :</strong> {{ expedition.date_souhaitee|date:"d/m/Y" }}</p>
+<p><strong>Statut :</strong> {{ expedition.statut }}</p>
+<p><strong>Entreprise chargeur :</strong> {{ expedition.entreprise.raison_social }}</p>
+<p><strong>Description :</strong> {{ expedition.description|default:"Aucune description." }}</p>
+
+<h3>Offres reçues</h3>
+<ul>
+    {% for offre in offres %}
+    <li>
+        <strong>{{ offre.transporteur.raison_social }}</strong> - {{ offre.prix|floatformat:2 }} TND 
+        (délai: {{ offre.delai_jours }} jour{{ offre.delai_jours|pluralize }})
+        - Véhicule: {{ offre.vehicule.immatriculation }} ({{ offre.vehicule.type_vehicule }})
+        - Statut: {{ offre.statut }}
+    </li>
+    {% empty %}
+    <li>Aucune offre reçue pour le moment.</li>
+    {% endfor %}
+</ul>
+
+<p>
+    <a href="{% url 'expeditions:liste' %}" class="btn">Retour à la liste</a>
+</p>
+{% endblock %}

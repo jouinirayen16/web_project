@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Flotte de véhicules{% endblock %}
+
+{% block content %}
+<h2>Liste des véhicules</h2>
+<p><a href="{% url 'vehicules:creer' %}" class="btn">+ Ajouter un véhicule</a></p>
+<ul>
+    {% for vehicule in vehicules %}
+    <li>
+        <a href="{% url 'vehicules:detail' vehicule.pk %}">
+            <strong>{{ vehicule.immatriculation|upper }}</strong>
+        </a>
+        — Type: {{ vehicule.type_vehicule|capfirst }}
+        — Capacité: {{ vehicule.capacite_kg|floatformat:0 }} kg
+        — Entreprise: {{ vehicule.entreprise.raison_social }}
+        — Statut: {% if vehicule.disponible %}<span style="color:green;">Disponible</span>{% else %}<span style="color:red;">Indisponible</span>{% endif %}
+    </li>
+    {% empty %}
+    <li>Aucun véhicule enregistré pour le moment.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

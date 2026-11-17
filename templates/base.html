@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TransConnect{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fa;
+            color: #333;
+        }
+        header {
+            background-color: #1a365d;
+            padding: 1rem 2rem;
+            color: white;
+        }
+        header nav a {
+            color: #edf2f7;
+            text-decoration: none;
+            margin-right: 1.5rem;
+            font-weight: bold;
+        }
+        header nav a:hover {
+            color: #63b3ed;
+        }
+        main {
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 80vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: #718096;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        a {
+            color: #2b6cb0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #2b6cb0;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-danger {
+            background-color: #e53e3e;
+        }
+        .errorlist {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'expeditions:liste' %}">Expéditions</a>
+            <a href="{% url 'vehicules:liste' %}">Véhicules</a>
+            <a href="{% url 'offres:liste' %}">Offres</a>
+            <a href="{% url 'entreprises:liste' %}">Entreprises</a>
+            <a href="/admin/">Administration</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+        &copy; 2026-2027 TransConnect - Plateforme de transport & logistique
+    </footer>
+</body>
+</html>

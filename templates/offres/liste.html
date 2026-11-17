@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des offres{% endblock %}
+
+{% block content %}
+<h2>Offres proposées</h2>
+<ul>
+    {% for offre in offres %}
+    <li>
+        <a href="{% url 'offres:detail' offre.pk %}">
+            Offre #{{ offre.pk }}
+        </a>
+        — Expédition: <a href="{% url 'expeditions:detail' offre.expedition.reference %}">{{ offre.expedition.reference }}</a>
+        ({{ offre.expedition.ville_depart }} → {{ offre.expedition.ville_arrive }})
+        <br>
+        Transporteur: {{ offre.transporteur.raison_social }} | Véhicule: {{ offre.vehicule.immatriculation }}
+        <br>
+        Prix: {{ offre.prix|floatformat:2 }} TND | Délai: {{ offre.delai_jours }} jour{{ offre.delai_jours|pluralize }}
+        | Date: {{ offre.date_proposition|date:"d/m/Y" }} | Statut: <strong>{{ offre.statut }}</strong>
+    </li>
+    {% empty %}
+    <li>Aucune offre disponible pour le moment.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

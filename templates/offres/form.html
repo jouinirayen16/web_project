@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Proposer une offre{% endblock %}
+
+{% block content %}
+<h2>Proposer une offre</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Envoyer l'offre</button>
+</form>
+{% endblock %}

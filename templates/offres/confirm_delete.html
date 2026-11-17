@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmation de suppression{% endblock %}
+
+{% block content %}
+<h2>Supprimer l'offre #{{ offre.pk }}</h2>
+
+<p>Êtes-vous sûr de vouloir supprimer l'offre #{{ offre.pk }} ({{ offre.prix|floatformat:2 }} TND) ?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+    <a href="{% url 'offres:detail' offre.pk %}">Annuler</a>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmation de suppression{% endblock %}
+
+{% block content %}
+<h2>Supprimer le véhicule</h2>
+
+<p>Êtes-vous sûr de vouloir supprimer le véhicule <strong>{{ vehicule.immatriculation }}</strong> ?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+    <a href="{% url 'vehicules:detail' vehicule.pk %}">Annuler</a>
+</form>
+{% endblock %}

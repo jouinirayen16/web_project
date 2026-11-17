@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail entreprise {{ entreprise.raison_social }}{% endblock %}
+
+{% block content %}
+<h2>{{ entreprise.raison_social }}</h2>
+
+<p><strong>Type :</strong> {{ entreprise.type_entreprise|capfirst }}</p>
+<p><strong>Matricule fiscal :</strong> {{ entreprise.matricule_fiscal }}</p>
+<p><strong>Adresse :</strong> {{ entreprise.adresse }}</p>
+<p><strong>Gérant :</strong> {{ entreprise.gerant.first_name }} {{ entreprise.gerant.last_name }} ({{ entreprise.gerant.email }})</p>
+<p><strong>Date d'inscription :</strong> {{ entreprise.created_at|date:"d/m/Y" }}</p>
+
+{% if entreprise.type_entreprise == 'transporteur' %}
+    <p>
+        <a href="{% url 'offres:ajouter' entreprise.pk %}" class="btn">+ Déposer une offre pour ce transporteur</a>
+    </p>
+{% endif %}
+
+<p>
+    <a href="{% url 'entreprises:liste' %}">Retour à la liste</a>
+</p>
+{% endblock %}

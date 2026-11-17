@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail de l'offre #{{ offre.pk }}{% endblock %}
+
+{% block content %}
+<h2>Offre #{{ offre.pk }}</h2>
+
+<p><strong>Expédition :</strong> <a href="{% url 'expeditions:detail' offre.expedition.reference %}">{{ offre.expedition.reference }}</a> ({{ offre.expedition.ville_depart }} → {{ offre.expedition.ville_arrive }})</p>
+<p><strong>Transporteur :</strong> {{ offre.transporteur.raison_social }}</p>
+<p><strong>Véhicule assigné :</strong> {{ offre.vehicule.immatriculation }} ({{ offre.vehicule.type_vehicule }})</p>
+<p><strong>Prix proposé :</strong> {{ offre.prix|floatformat:2 }} TND</p>
+<p><strong>Délai :</strong> {{ offre.delai_jours }} jour{{ offre.delai_jours|pluralize }}</p>
+<p><strong>Date de proposition :</strong> {{ offre.date_proposition|date:"d/m/Y" }}</p>
+<p><strong>Statut :</strong> {{ offre.statut }}</p>
+
+<p>
+    <a href="{% url 'offres:supprimer' offre.pk %}" class="btn btn-danger">Supprimer l'offre</a>
+    <a href="{% url 'offres:liste' %}">Retour à la liste</a>
+</p>
+{% endblock %}

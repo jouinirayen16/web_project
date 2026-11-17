@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des entreprises{% endblock %}
+
+{% block content %}
+<h2>Entreprises partenaires</h2>
+<ul>
+    {% for ent in entreprises %}
+    <li>
+        <a href="{% url 'entreprises:detail' ent.pk %}">
+            <strong>{{ ent.raison_social }}</strong>
+        </a>
+        — Type: {{ ent.type_entreprise|capfirst }}
+        — Matricule: {{ ent.matricule_fiscal }}
+        — Inscrite le: {{ ent.created_at|date:"d/m/Y" }}
+    </li>
+    {% empty %}
+    <li>Aucune entreprise répertoriée.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

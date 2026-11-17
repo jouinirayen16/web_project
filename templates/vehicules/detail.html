@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail véhicule {{ vehicule.immatriculation }}{% endblock %}
+
+{% block content %}
+<h2>Véhicule : {{ vehicule.immatriculation|upper }}</h2>
+
+<p><strong>Type de véhicule :</strong> {{ vehicule.type_vehicule|capfirst }}</p>
+<p><strong>Capacité :</strong> {{ vehicule.capacite_kg }} kg</p>
+<p><strong>Disponibilité :</strong> {% if vehicule.disponible %}Disponible{% else %}Indisponible{% endif %}</p>
+<p><strong>Propriétaire :</strong> {{ vehicule.entreprise.raison_social }}</p>
+<p><strong>Enregistré le :</strong> {{ vehicule.created_at|date:"d/m/Y H:i" }}</p>
+
+<p>
+    <a href="{% url 'vehicules:modifier' vehicule.pk %}" class="btn">Modifier</a>
+    <a href="{% url 'vehicules:supprimer' vehicule.pk %}" class="btn btn-danger">Supprimer</a>
+    <a href="{% url 'vehicules:liste' %}">Retour à la liste</a>
+</p>
+{% endblock %}
