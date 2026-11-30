@@ -25,3 +25,12 @@
 | **Nombre de lignes de code** | Plus verbeux (environ 15 à 25 lignes par vue pour gérer manuellement les requêtes GET/POST, 404, redirections et formulaires). | Très concis (souvent 4 à 8 lignes pour un CRUD standard grâce à `ListView`, `DetailView`, `CreateView`, `UpdateView`, `DeleteView`). |
 | **Lisibilité** | Flux impératif très clair : tout le comportement pas à pas (requête -> traitement -> template) est explicite dans la fonction. | Code déclaratif compact, mais le comportement sous-jacent est hérité et implicite. |
 | **Personnalisation** | Facile et naturelle pour des cas spécifiques ou non conventionnels (pas besoin de surcharger des méthodes internes). | S'étend par surcharge de méthodes (`get_queryset`, `get_context_data`, `get_form`, `form_valid`), très puissante et réutilisable pour les modèles standards mais plus complexe sur des logiques hors-CRUD. |
+
+## Entrée 3 : Workshop Authentification
+- **Tâche :** Connexion / déconnexion, inscription, protection des vues, suppression du paramètre `entreprise_id` et contrôle d'appartenance des objets.
+- **Points vérifiés :**
+  - `fields` de `InscriptionForm` limités à `username`, `email`, `telephone` : `role`, `is_staff` et `is_superuser` ne sont jamais exposés.
+  - `entreprise` retiré de `ExpeditionForm` et `VehiculeForm`, fixé côté serveur depuis `request.user.entreprise`.
+  - `clean()` des modèles `Expedition` et `Vehicule` corrigés pour tester `entreprise_id` avant d'accéder à `entreprise` (sinon exception quand le champ n'est pas encore renseigné à la validation du formulaire).
+  - `get_queryset()` filtré sur l'entreprise connectée pour la modification et la suppression des véhicules, des expéditions et des offres (404 pour une autre entreprise).
+  - Déconnexion uniquement en POST avec `{% csrf_token %}`.

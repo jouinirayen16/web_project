@@ -6,6 +6,7 @@ from django.urls import path, include
 from django.utils import timezone
 
 from EntrepriseApp.models import Entreprise
+from EntrepriseApp.views import InscriptionView
 from ExpeditionsApp.models import Expedition
 from OffresApp.models import Offre
 from VehiculesApp.models import Vehicule
@@ -76,6 +77,8 @@ admin.site.get_urls = get_admin_urls
 urlpatterns = [
     path('', lambda request: redirect('expeditions:liste'), name='accueil'),
     path('admin/', admin.site.urls),
+    path('comptes/inscription/', InscriptionView.as_view(), name='inscription'),
+    path('comptes/', include('django.contrib.auth.urls')),
     path('expeditions/', include('ExpeditionsApp.urls')),
     path('vehicules/', include('VehiculesApp.urls')),
     path('offres/', include('OffresApp.urls')),

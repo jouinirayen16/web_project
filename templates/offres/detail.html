@@ -14,7 +14,9 @@
 <p><strong>Statut :</strong> {{ offre.statut }}</p>
 
 <p>
+    {% if user.is_authenticated and user.entreprise == offre.transporteur %}
     <a href="{% url 'offres:supprimer' offre.pk %}" class="btn btn-danger">Supprimer l'offre</a>
+    {% endif %}
     <a href="{% url 'offres:liste' %}">Retour à la liste</a>
 </p>
 {% endblock %}

@@ -27,7 +27,7 @@ class Vehicule(models.Model):
 
     def clean(self):
         super().clean()
-        if self.entreprise and self.entreprise.type_entreprise != 'transporteur':
+        if self.entreprise_id and self.entreprise.type_entreprise != 'transporteur':
             raise ValidationError("L'entreprise doit être de type transporteur.")
 
-    
+    

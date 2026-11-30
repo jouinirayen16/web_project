@@ -1,10 +1,11 @@
+from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
 from django.views.decorators.http import require_http_methods
 from django.views.generic import ListView, DetailView
 from django.views.generic.edit import CreateView, DeleteView
-from EntrepriseApp.models import Entreprise
+from EntrepriseApp.mixins import TransporteurRequisMixin
 from ExpeditionsApp.models import Expedition
 from VehiculesApp.models import Vehicule
 from .models import Offre
@@ -18,9 +19,12 @@ def detail_offre(request, pk):
     offre = get_object_or_404(Offre.objects.select_related('transporteur', 'expedition', 'vehicule'), pk=pk)
     return render(request, 'offres/detail.html', {'offre': offre})
 
+@login_required
 @require_http_methods(['GET', 'POST'])
 def supprimer_offre(request, pk):
-    offre = get_object_or_404(Offre, pk=pk)
+    offre = get_object_or_404(
+        Offre, pk=pk, transporteur=getattr(request.user, 'entreprise', None)
+    )
     if request.method == 'POST':
         offre.delete()
         return redirect('offres:liste')
@@ -40,12 +44,16 @@ class OffreDetailView(DetailView):
     template_name = 'offres/detail.html'
     context_object_name = 'offre'
 
-class OffreDeleteView(DeleteView):
+class OffresDeMonEntrepriseMixin:
+    def get_queryset(self):
+        return Offre.objects.filter(transporteur=self.request.user.entreprise)
+
+class OffreDeleteView(TransporteurRequisMixin, OffresDeMonEntrepriseMixin, DeleteView):
     model = Offre
     template_name = 'offres/confirm_delete.html'
     success_url = reverse_lazy('offres:liste')
 
-class OffreCreateView(CreateView):
+class OffreCreateView(TransporteurRequisMixin, CreateView):
     model = Offre
     fields = ['expedition', 'vehicule', 'prix', 'delai_jours']
     template_name = 'offres/form.html'
@@ -77,6 +85,4 @@ class OffreCreateView(CreateView):
         return reverse('expeditions:detail', kwargs={'reference': self.object.expedition.reference})
 
     def get_entreprise_courante(self):
-        return get_object_or_404(
-            Entreprise, pk=self.kwargs['entreprise_id'], type_entreprise='transporteur'
-        )
+        return self.request.user.entreprise

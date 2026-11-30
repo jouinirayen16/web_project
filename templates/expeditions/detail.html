@@ -28,6 +28,15 @@
 </ul>
 
 <p>
+    {% if user.is_authenticated %}
+        {% if user.entreprise == expedition.entreprise %}
+            <a href="{% url 'expeditions:modifier' expedition.reference %}" class="btn">Modifier</a>
+            <a href="{% url 'expeditions:supprimer' expedition.reference %}" class="btn btn-danger">Supprimer</a>
+        {% endif %}
+        {% if user.entreprise.type_entreprise == 'transporteur' and expedition.statut == 'publiee' %}
+            <a href="{% url 'offres:ajouter' %}?expedition={{ expedition.pk }}" class="btn">Proposer une offre</a>
+        {% endif %}
+    {% endif %}
     <a href="{% url 'expeditions:liste' %}" class="btn">Retour à la liste</a>
 </p>
 {% endblock %}

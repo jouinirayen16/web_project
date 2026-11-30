@@ -4,6 +4,9 @@
 
 {% block content %}
 <h2>Expéditions publiées</h2>
+{% if user.entreprise.type_entreprise == 'chargeur' %}
+<p><a href="{% url 'expeditions:ajouter' %}" class="btn">+ Publier une expédition</a></p>
+{% endif %}
 <ul>
     {% for expedition in expeditions %}
     <li>
@@ -15,6 +18,16 @@
         souhaitée le {{ expedition.date_souhaitee|date:"d/m/Y" }})
         <br>
         <small>{{ expedition.description|default:"Aucune description fournie."|truncatewords:15 }}</small>
+        {% if user.is_authenticated %}
+            <br>
+            {% if user.entreprise == expedition.entreprise %}
+                <a href="{% url 'expeditions:modifier' expedition.reference %}">Modifier</a>
+                <a href="{% url 'expeditions:supprimer' expedition.reference %}">Supprimer</a>
+            {% endif %}
+            {% if user.entreprise.type_entreprise == 'transporteur' %}
+                <a href="{% url 'offres:ajouter' %}?expedition={{ expedition.pk }}">Proposer une offre</a>
+            {% endif %}
+        {% endif %}
     </li>
     {% empty %}
     <li>Aucune expédition disponible pour le moment.</li>

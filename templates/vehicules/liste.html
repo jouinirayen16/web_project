@@ -4,7 +4,9 @@
 
 {% block content %}
 <h2>Liste des véhicules</h2>
+{% if user.entreprise.type_entreprise == 'transporteur' %}
 <p><a href="{% url 'vehicules:creer' %}" class="btn">+ Ajouter un véhicule</a></p>
+{% endif %}
 <ul>
     {% for vehicule in vehicules %}
     <li>

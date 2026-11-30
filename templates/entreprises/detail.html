@@ -11,9 +11,9 @@
 <p><strong>Gérant :</strong> {{ entreprise.gerant.first_name }} {{ entreprise.gerant.last_name }} ({{ entreprise.gerant.email }})</p>
 <p><strong>Date d'inscription :</strong> {{ entreprise.created_at|date:"d/m/Y" }}</p>
 
-{% if entreprise.type_entreprise == 'transporteur' %}
+{% if user.is_authenticated and user.entreprise == entreprise and entreprise.type_entreprise == 'transporteur' %}
     <p>
-        <a href="{% url 'offres:ajouter' entreprise.pk %}" class="btn">+ Déposer une offre pour ce transporteur</a>
+        <a href="{% url 'offres:ajouter' %}" class="btn">+ Déposer une offre</a>
     </p>
 {% endif %}
 

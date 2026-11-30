@@ -36,7 +36,7 @@ class Expedition(models.Model):
 
     def clean(self):
         super().clean()
-        if self.entreprise and self.entreprise.type_entreprise != 'chargeur':
+        if self.entreprise_id and self.entreprise.type_entreprise != 'chargeur':
             raise ValidationError("L'entreprise doit être de type chargeur.")
 
     def save(self, *args, **kwargs):
@@ -45,4 +45,4 @@ class Expedition(models.Model):
             prefix = f"EXP-{annee}"
             count = Expedition.objects.filter(reference__startswith=prefix).count() + 1
             self.reference = f"{prefix}-{count:05d}"
-        super().save(*args, **kwargs)
+        super().save(*args, **kwargs)

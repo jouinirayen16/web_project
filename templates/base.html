@@ -78,6 +78,24 @@
             <a href="{% url 'offres:liste' %}">Offres</a>
             <a href="{% url 'entreprises:liste' %}">Entreprises</a>
             <a href="/admin/">Administration</a>
+            {% if user.is_authenticated %}
+                {% if user.entreprise.type_entreprise == 'transporteur' %}
+                    <a href="{% url 'vehicules:liste' %}?mes=1">Mes véhicules</a>
+                {% elif user.entreprise.type_entreprise == 'chargeur' %}
+                    <a href="{% url 'expeditions:ajouter' %}">Publier une expédition</a>
+                {% else %}
+                    <a href="{% url 'entreprises:ajouter' %}">Créer mon entreprise</a>
+                {% endif %}
+                <a href="{% url 'password_change' %}">Changer mon mot de passe</a>
+                <span>Connecté : {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Se déconnecter</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Se connecter</a>
+                <a href="{% url 'inscription' %}">Créer un compte</a>
+            {% endif %}
         </nav>
     </header>
     <main>

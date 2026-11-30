@@ -12,8 +12,10 @@
 <p><strong>Enregistré le :</strong> {{ vehicule.created_at|date:"d/m/Y H:i" }}</p>
 
 <p>
+    {% if user.is_authenticated and user.entreprise == vehicule.entreprise %}
     <a href="{% url 'vehicules:modifier' vehicule.pk %}" class="btn">Modifier</a>
     <a href="{% url 'vehicules:supprimer' vehicule.pk %}" class="btn btn-danger">Supprimer</a>
+    {% endif %}
     <a href="{% url 'vehicules:liste' %}">Retour à la liste</a>
 </p>
 {% endblock %}
