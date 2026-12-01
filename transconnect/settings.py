@@ -40,7 +40,9 @@ INSTALLED_APPS = [
     'EntrepriseApp',
     'VehiculesApp',
     'ExpeditionsApp',
-    'OffresApp'
+    'OffresApp',
+    'rest_framework',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
@@ -129,3 +131,13 @@ AUTH_USER_MODEL='EntrepriseApp.Utilisateur'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'expeditions:liste'
 LOGOUT_REDIRECT_URL = 'expeditions:liste'
+
+REST_FRAMEWORK = {
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,
+}

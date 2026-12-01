@@ -83,4 +83,5 @@ urlpatterns = [
     path('vehicules/', include('VehiculesApp.urls')),
     path('offres/', include('OffresApp.urls')),
     path('entreprises/', include('EntrepriseApp.urls')),
+    path('api/', include('transconnect.api_urls')),
 ]
