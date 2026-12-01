@@ -34,3 +34,11 @@
   - `clean()` des modèles `Expedition` et `Vehicule` corrigés pour tester `entreprise_id` avant d'accéder à `entreprise` (sinon exception quand le champ n'est pas encore renseigné à la validation du formulaire).
   - `get_queryset()` filtré sur l'entreprise connectée pour la modification et la suppression des véhicules, des expéditions et des offres (404 pour une autre entreprise).
   - Déconnexion uniquement en POST avec `{% csrf_token %}`.
+
+## Entrée 4 : Workshop Sécurisation de l'API
+- **Tâche :** Exposition des quatre ressources avec Django REST framework, puis authentification (Basic, Session, Token, JWT) et permissions par rôle et par propriétaire.
+- **Points vérifiés :**
+  - `entreprise`, `transporteur` et `statut` de l'offre en lecture seule dans les serializers, fixés dans `perform_create()` depuis `request.user`.
+  - Un `ModelSerializer` n'appelle pas `Model.clean()` : les règles métier de `Offre` sont rejouées dans `OffreSerializer.validate()`.
+  - `USER_ID_FIELD = 'user_id'` pour SimpleJWT, car la clé primaire de `Utilisateur` n'est pas `id`.
+  - `SECRET_KEY` déplacée dans `.env` (ignoré par Git), mot de passe des comptes de test lu depuis `.env` et généré aléatoirement dans les tests.
