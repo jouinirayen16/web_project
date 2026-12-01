@@ -19,7 +19,7 @@ class ExpeditionViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action == 'create':
             return [IsAuthenticated(), IsChargeur()]
-        if self.action in ('update', 'partial_update', 'destroy'):
+        if self.action in ('update', 'partial_update', 'destroy', 'offres'):
             return [IsAuthenticated(), IsOwnerEntrepriseOrAdmin()]
         return [IsAuthenticated()]
 
