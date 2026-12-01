@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect
 from django.urls import path, include
 from django.utils import timezone
 from rest_framework.authtoken.views import obtain_auth_token
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from EntrepriseApp.models import Entreprise
 from EntrepriseApp.views import InscriptionView
@@ -87,4 +88,6 @@ urlpatterns = [
     path('api/', include('transconnect.api_urls')),
     path('api-auth/', include('rest_framework.urls')),
     path('api/auth/token/', obtain_auth_token),
+    path('api/auth/jwt/', TokenObtainPairView.as_view()),
+    path('api/auth/jwt/refresh/', TokenRefreshView.as_view()),
 ]
