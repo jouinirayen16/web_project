@@ -1,7 +1,9 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from OffresApp.serializers import OffreSerializer
+from transconnect.permissions import IsChargeur, IsOwnerEntrepriseOrAdmin
 from .models import Expedition
 from .serializers import ExpeditionSerializer
 
@@ -12,6 +14,13 @@ class ExpeditionViewSet(viewsets.ModelViewSet):
     filterset_fields = ['statut', 'ville_depart', 'ville_arrive', 'entreprise']
     search_fields = ['reference', 'ville_depart', 'ville_arrive', 'description']
     ordering_fields = ['created_at', 'date_souhaitee', 'poids_kg']
+
+    def get_permissions(self):
+        if self.action == 'create':
+            return [IsAuthenticated(), IsChargeur()]
+        if self.action in ('update', 'partial_update', 'destroy'):
+            return [IsAuthenticated(), IsOwnerEntrepriseOrAdmin()]
+        return [IsAuthenticated()]
 
     @action(detail=True, methods=['get'])
     def offres(self, request, pk=None):
