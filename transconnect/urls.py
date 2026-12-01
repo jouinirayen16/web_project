@@ -4,6 +4,7 @@ from django.db.models import Count
 from django.shortcuts import render, redirect
 from django.urls import path, include
 from django.utils import timezone
+from rest_framework.authtoken.views import obtain_auth_token
 
 from EntrepriseApp.models import Entreprise
 from EntrepriseApp.views import InscriptionView
@@ -84,4 +85,6 @@ urlpatterns = [
     path('offres/', include('OffresApp.urls')),
     path('entreprises/', include('EntrepriseApp.urls')),
     path('api/', include('transconnect.api_urls')),
+    path('api-auth/', include('rest_framework.urls')),
+    path('api/auth/token/', obtain_auth_token),
 ]
