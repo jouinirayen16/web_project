@@ -8,4 +8,4 @@ class ExpeditionSerializer(serializers.ModelSerializer):
         fields = ['id', 'reference', 'ville_depart', 'ville_arrive', 'date_souhaitee',
                   'poids_kg', 'description', 'statut', 'created_at', 'updated_at',
                   'entreprise']
-        read_only_fields = ['reference', 'created_at', 'updated_at']
+        read_only_fields = ['reference', 'created_at', 'updated_at', 'entreprise']

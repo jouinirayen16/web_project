@@ -1,5 +1,6 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from OffresApp.serializers import OffreSerializer
@@ -21,6 +22,12 @@ class ExpeditionViewSet(viewsets.ModelViewSet):
         if self.action in ('update', 'partial_update', 'destroy'):
             return [IsAuthenticated(), IsOwnerEntrepriseOrAdmin()]
         return [IsAuthenticated()]
+
+    def perform_create(self, serializer):
+        entreprise = getattr(self.request.user, 'entreprise', None)
+        if entreprise is None or entreprise.type_entreprise != 'chargeur':
+            raise PermissionDenied("Aucune entreprise chargeur n'est associée à votre compte.")
+        serializer.save(entreprise=entreprise)
 
     @action(detail=True, methods=['get'])
     def offres(self, request, pk=None):
